@@ -48,6 +48,7 @@
   }
   if (!CODE) { $("#sessInfo").textContent = "Нет кода сессии в ссылке. Попроси у учителя ссылку заново."; $("#go").disabled = true; }
   else api("/api/session?c=" + CODE).then(function (r) {
+    if (r && r.student && location.pathname.indexOf(r.student) < 0) { location.replace(r.student + location.search); return; }
     if (!r || r.error) { $("#sessInfo").textContent = (r && r.error) || "Нет связи с сервером."; $("#go").disabled = true; return; }
     $("#sessInfo").textContent = "Физика · " + r.title + (r.cls ? " · " + r.cls : "") + " · код " + CODE;
     $("#who").textContent = r.title;

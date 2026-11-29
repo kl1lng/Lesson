@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhysLab · Ученик</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b45309' d='M13.5 2 5 13.5h5.5L9.5 22 19 9.5h-5.7z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<style>
+.wrap{max-width:900px;margin:0 auto;padding:1rem 1rem 5rem}
+.sec{margin:1.2rem 0}
+.sec>h2{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.status{font-size:.8rem;font-weight:650;color:var(--ink-2)}
+.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}
+.banner{position:sticky;top:3.6rem;z-index:20;background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad);border-radius:12px;padding:.5rem .9rem;margin:.6rem 0;font-weight:650}
+.login{max-width:460px;margin:12vh auto 0}
+.login input,.login select{width:100%;font:inherit;padding:.7rem .8rem;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);margin:.3rem 0 .8rem}
+.progress{height:8px;background:var(--surface-3);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--primary);width:0;transition:width .5s var(--ease)}
+details.card summary{cursor:pointer;font-weight:650;font-size:1.1rem}
+#app[data-state="lobby"] .sec,#app[data-state="lobby"] .progress{display:none}
+#app[data-state="running"] #wait,#app[data-state="running"] #done,#app[data-state="finished"] #wait{display:none}
+#app[data-state="finished"] .sec:not(details){display:none}
+#app[data-state="lobby"] #done{display:none}
+.wait h1,#done h1{margin-bottom:.4rem}
+.rank{font-size:3rem;font-weight:800;color:var(--brass)}
+details.hint{margin-top:.6rem;border:1.5px dashed var(--brass);border-radius:12px;background:var(--brass-soft);padding:.4rem .8rem}
+details.hint summary{cursor:pointer;font-weight:700;color:var(--brass)}
+details.hint .hint-body p{margin:.35rem 0}
+.numrow{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.4rem 0}.numin{font:inherit;font-size:1.2rem;width:9rem;padding:.5rem .7rem;border:2px solid var(--line);border-radius:10px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--primary)"/><path fill="#ffd36b" d="M18 5 8 18h6l-1 9 10-13h-6z"/></svg><div>PhysLab<small id="who">Закон сохранения заряда</small></div></div>
+  <div style="flex:1"></div>
+  <span class="status" id="save"></span>
+  <span class="score-pill" id="pill" title="Твои баллы за урок (максимум 10) и место в классе">0 / 10</span>
+  <button class="ibtn" id="tTheme" aria-label="Тёмная или светлая тема"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
+</header>
+
+<main class="wrap" id="main">
+  <div class="card login" id="login">
+    <h1>Войти в урок</h1>
+    <p class="lead" style="font-size:1rem" id="sessInfo">Проверяю ссылку…</p>
+    <label for="nm">Фамилия и имя</label>
+    <input id="nm" autocomplete="name" placeholder="Фамилия и имя" maxlength="40">
+    <button class="btn primary" id="go" style="width:100%;padding:.8rem">Начать</button>
+    <p class="feedback bad" id="loginMsg"></p>
+  </div>
+
+  <div id="app" hidden data-state="lobby">
+    <div class="card wait" id="wait"><h1>Ты в игре!</h1><p class="lead">Ждём, когда учитель нажмёт «Начать». Приготовь тетрадь: в уроке будут задачи на подсчёт зарядов.</p><p class="big" id="waitCount"></p></div>
+    <div class="card" id="done"><h1 id="doneTitle">Урок завершён</h1><p class="big" id="doneText"></p><p class="empty">Ответы на открытые вопросы учитель проверит позже, итоговое место может измениться.</p></div>
+    <div class="progress" aria-label="Прогресс"><i id="bar"></i></div>
+    <div class="banner" id="offline" hidden>Нет связи с сервером: ответы пока не сохранены. Проверь Wi-Fi.</div>
+
+    <section class="sec card" id="sCheck">
+      <h2>1. Проверка понимания</h2>
+      <p class="big">Стеклянную палочку потёрли о шёлк, палочка получила заряд +q. Каким стал заряд шёлка?</p>
+      <div id="check1"></div><p class="feedback" id="check1Msg"></p>
+    </section>
+
+    <section class="sec card" id="sS1">
+      <h2>2. Этап 1 <span class="pts">2 балла</span></h2>
+      <p class="big">Сформулируй закон сохранения электрического заряда и объясни, что такое замкнутая система.</p>
+      <textarea id="s1" aria-label="Ответ к этапу 1" placeholder="Закон сохранения заряда: ... Замкнутая система — это ..."></textarea>
+      <details class="hint" data-h="s1"><summary>Нужна подсказка?</summary><div class="hint-body"><p>Начни так: «В замкнутой системе сумма зарядов ____». Формула: q<sub>1</sub> + q<sub>2</sub> + … + q<sub>n</sub> = ____.</p><p>Замкнутая система — тела обмениваются зарядами только ____ ____.</p></div></details>
+    </section>
+
+    <section class="sec card" id="sT1">
+      <h2>3. Задача 1 <span class="pts">2 балла</span></h2>
+      <p class="big">Две капли с зарядами +5e и −3e соединились. Каким стал заряд получившейся капли? (учебник 2, стр. 87, вопрос 9)</p>
+      <div class="numrow"><span>q =</span><input class="numin" id="t1" inputmode="decimal" aria-label="Заряд капли в единицах e" placeholder="число"><span>e</span><button class="btn primary" id="t1check">Проверить</button></div>
+      <p class="feedback" id="t1msg"></p>
+      <details class="hint" data-h="t1"><summary>Нужна подсказка?</summary><div class="hint-body"><p>Заряды складываются с учётом знаков: q = (+5e) + (−3e).</p></div></details>
+    </section>
+
+    <section class="sec card" id="sT2">
+      <h2>4. Задача 2 <span class="pts">2 балла</span></h2>
+      <p class="big">При электризации трением с одного тела на другое «убежало» 1000 электронов. Каким стал заряд этого тела? Справедлив ли закон сохранения заряда? (учебник 2, стр. 87, вопрос 6)</p>
+      <p><b>а)</b> Заряд тела, которое потеряло электроны:</p><div id="t2a"></div>
+      <p><b>б)</b> Закон сохранения заряда:</p><div id="t2b"></div>
+      <p class="feedback" id="t2msg"></p>
+      <details class="hint" data-h="t2"><summary>Нужна подсказка?</summary><div class="hint-body"><p>Электрон заряжен отрицательно. Если тело <b>потеряло</b> отрицательные частицы, его заряд стал ____.</p><p>Второе тело получило 1000 электронов. Сложи заряды двух тел.</p></div></details>
+    </section>
+
+    <section class="sec card" id="sT3">
+      <h2>5. Задача 3 <span class="pts">2 балла</span></h2>
+      <p class="big">Два одинаковых металлических шарика имеют заряды −6 нКл и +2 нКл. Их привели в контакт и развели. Какой заряд у каждого шарика?</p>
+      <div class="numrow"><span>Суммарный заряд:</span><input class="numin" id="t3sum" inputmode="decimal" aria-label="Суммарный заряд, нКл" placeholder="число"><span>нКл</span></div>
+      <div class="numrow"><span>Заряд каждого шарика:</span><input class="numin" id="t3each" inputmode="decimal" aria-label="Заряд каждого шарика, нКл" placeholder="число"><span>нКл</span></div>
+      <button class="btn primary" id="t3check">Проверить</button><p class="feedback" id="t3msg"></p>
+      <details class="hint" data-h="t3"><summary>Нужна подсказка?</summary><div class="hint-body"><p>1) Сложи заряды с учётом знаков: (−6) + (+2) = ____.</p><p>2) Шарики одинаковые, поэтому общий заряд делится ____.</p></div></details>
+    </section>
+
+    <section class="sec card" id="sS3">
+      <h2>6. Этап 3 <span class="pts">2 балла</span></h2>
+      <p class="big">Возможен ли такой процесс, который не подчиняется закону сохранения заряда? Докажи. (учебник 2, стр. 87, вопрос 4)</p>
+      <textarea id="s3" aria-label="Ответ к этапу 3" placeholder="Такой процесс ... потому что ... Например ..."></textarea>
+      <details class="hint" data-h="s3"><summary>Нужна подсказка?</summary><div class="hint-body"><p>Вспомни опыты урока: трение, два электрометра, капли. Что было с суммой зарядов?</p><p>Начни так: «Такого процесса ____, потому что при электризации сколько электронов ушло с одного тела, столько ____ на другое».</p></div></details>
+    </section>
+
+    <section class="sec card" id="sX">
+      <h2>7. Выходной билет</h2>
+      <p>1. Сформулируй закон сохранения заряда.</p><textarea id="x1" aria-label="Ответ 1" style="min-height:3.2rem"></textarea>
+      <p>2. Что такое замкнутая система?</p><textarea id="x2" aria-label="Ответ 2" style="min-height:3.2rem"></textarea>
+      <p>3. Одинаковые шарики +8 нКл и −2 нКл привели в контакт. Какой заряд у каждого?</p><textarea id="x3" aria-label="Ответ 3" style="min-height:3.2rem"></textarea>
+    </section>
+
+    <section class="sec card" id="sExtra">
+      <h2>8. Дополнительные задания <span class="status">без баллов</span></h2>
+      <p class="empty">Для тех, кто закончил основные задания. Заряд электрона e = 1,6·10⁻¹⁹ Кл.</p>
+      <p><b>1.</b> Сколько электронов было снято при трении со стеклянной палочки, если её заряд стал равным 12,8 нКл? (учебник 2, упр. 11, №1)</p><textarea id="e1" aria-label="Дополнительное задание 1" style="min-height:3rem"></textarea>
+      <p><b>2.</b> Заряд металлического шара q = −3,2 мкКл. Сколько на шаре избыточных электронов? (учебник 2, упр. 11, №2)</p><textarea id="e2" aria-label="Дополнительное задание 2" style="min-height:3rem"></textarea>
+      <p><b>3.</b> Три одинаковых шарика имеют заряды +9 нКл, −3 нКл и 0. Их привели в контакт одновременно и развели. Какой заряд у каждого?</p><textarea id="e3" aria-label="Дополнительное задание 3" style="min-height:3rem"></textarea>
+      <p><b>4.</b> Почему заряды трущихся тел равны по модулю и противоположны по знаку? (учебник 1, стр. 117, вопрос 3)</p><textarea id="e4" aria-label="Дополнительное задание 4" style="min-height:3rem"></textarea>
+    </section>
+  </div>
+</main>
+
+<script src="js/util.js"></script>
+<script src="js/student-sohr.js"></script>
+</body>
+</html>

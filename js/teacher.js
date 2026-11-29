@@ -3,14 +3,28 @@
   "use strict";
   var $ = function (s) { return document.querySelector(s); };
   var KEY = "", CODE = "", rows = [], sel = null, timer = null;
-  var HINTS = { s1a: ["свободн"], s1b: ["медь", "желез", "металл", "стекл", "эбонит", "пластмасс", "резин"], s3a: ["сух", "влажн", "стека", "земл"], s3b: ["заземл", "увлажн", "принтер", "молни", "полез", "вредн"] };
-  var CRIT = [
-    ["s1a", "s1", "Этап 1: объясняет, что в проводниках есть свободные заряды, в диэлектриках нет"],
-    ["s1b", "s1", "Этап 1: называет не менее трёх проводников и трёх диэлектриков"],
-    ["q3exp", "q3exp", "Задание 3: объясняет через проводники и диэлектрики"],
-    ["s3a", "s3", "Этап 3: сухая щётка электризуется, влажная проводит заряд, заряд стекает"],
-    ["s3b", "s3", "Этап 3: пример полезной и вредной электризации и способ защиты"]
-  ];
+  /* настройки каждого урока: дескрипторы, подсказки-ключевые слова, открытые ответы */
+  var UI = {
+    "8b-cond": {
+      crit: [["s1a", "s1", "Этап 1: объясняет, что в проводниках есть свободные заряды, в диэлектриках нет"], ["s1b", "s1", "Этап 1: называет не менее трёх проводников и трёх диэлектриков"],
+             ["q3exp", "q3exp", "Задание 3: объясняет через проводники и диэлектрики"], ["s3a", "s3", "Этап 3: сухая щётка электризуется, влажная проводит заряд, заряд стекает"],
+             ["s3b", "s3", "Этап 3: пример полезной и вредной электризации и способ защиты"]],
+      hints: { s1a: ["свободн"], s1b: ["медь", "желез", "металл", "стекл", "эбонит", "пластмасс", "резин"], s3a: ["сух", "влажн", "стека", "земл"], s3b: ["заземл", "увлажн", "принтер", "молни", "полез", "вредн"] },
+      blocks: [["Этап 1", "s1"], ["Задание 3: объяснение", "q3exp"], ["Этап 3", "s3"]],
+      hn: { s1: "этап 1", o1: "задание 1", o2: "задание 2", q3: "задание 3", s3: "этап 3" }
+    },
+    "8b-cons": {
+      crit: [["s1a", "s1", "Этап 1: формулирует закон: алгебраическая сумма зарядов замкнутой системы не меняется (q1 + q2 + … + qn = const)"],
+             ["s1b", "s1", "Этап 1: объясняет, что такое замкнутая система (тела обмениваются зарядами только между собой)"],
+             ["s3a", "s3", "Этап 3: отвечает, что такого процесса неизвестно, закон подтверждён многочисленными опытами"],
+             ["s3b", "s3", "Этап 3: обосновывает примером (электризация трением: сколько ушло, столько пришло; два электрометра)"]],
+      hints: { s1a: ["сумм", "const", "не меня", "неизмен", "сохран"], s1b: ["замкнут", "между собой", "внешн"], s3a: ["нет", "невозмож", "опыт"], s3b: ["трени", "электрон", "электрометр", "ушл", "пришл"] },
+      blocks: [["Этап 1", "s1"], ["Этап 3", "s3"]],
+      hn: { s1: "этап 1", t1: "задание 1", t2: "задание 2", t3: "задание 3", s3: "этап 3" }
+    }
+  };
+  var LESSON = "8b-cond";
+  function ui() { return UI[LESSON] || UI["8b-cond"]; }
   var STAT = { lobby: "Ожидание учеников", running: "Идёт урок", finished: "Завершено" };
 
   function api(path, opt) {
@@ -53,7 +67,7 @@
     $("#detail").innerHTML = "<h3>Выберите ученика в таблице</h3><p class='empty'>Здесь появятся его ответы и критерии для оценки.</p>";
     poll();
   }
-  $("#newSess").addEventListener("click", function () { post("/api/t/session", { cls: $("#newCls").value }).then(function (r) { if (r.code) { open(r.code); refreshList(); } }); });
+  $("#newSess").addEventListener("click", function () { post("/api/t/session", { cls: $("#newCls").value, lesson: $("#newLesson").value }).then(function (r) { if (r.code) { open(r.code); refreshList(); } }); });
   $("#oldSess").addEventListener("change", function () { if (this.value) open(this.value); });
   $("#copy").addEventListener("click", function () {
     var l = $("#link"), b = this; l.select();
@@ -70,7 +84,7 @@
 
   function poll() {
     if (!CODE) return;
-    api("/api/t/results?c=" + CODE).then(function (r) { return r.json(); }).then(function (j) { if (j && j.rows) draw(j.rows); }).catch(function () {});
+    api("/api/t/results?c=" + CODE).then(function (r) { return r.json(); }).then(function (j) { if (j && j.lesson) LESSON = j.lesson; if (j && j.rows) draw(j.rows); }).catch(function () {});
     fetch("/api/session?c=" + CODE).then(function (r) { return r.json(); }).then(function (s) {
       if (!s || s.error) return;
       var p = $("#stat"); p.textContent = STAT[s.status]; p.className = "statuspill " + s.status;
@@ -83,14 +97,14 @@
   function draw(list) {
     rows = list.slice().sort(function (a, b) { return b.points - a.points; });
     var avg = rows.length ? (rows.reduce(function (s, r) { return s + r.score10; }, 0) / rows.length) : 0;
-    var done = rows.filter(function (r) { return r.answers.s3 && r.answers.s3.length > 15 && r.auto.o1 != null && r.auto.o2 != null; }).length;
-    var wait = rows.filter(function (r) { return (r.answers.s1 || r.answers.s3 || r.answers.q3exp) && Object.keys(r.teacher).length < 5; }).length;
+    var done = rows.filter(function (r) { return r.done >= r.total; }).length;
+    var wait = rows.filter(function (r) { return (r.answers.s1 || r.answers.s3 || r.answers.q3exp) && Object.keys(r.teacher).length < ui().crit.length; }).length;
     $("#kN").textContent = rows.length; $("#kAvg").textContent = avg.toFixed(1); $("#kDone").textContent = done; $("#kWait").textContent = wait;
     var tb = $("#rows"); tb.innerHTML = "";
-    if (!rows.length) { tb.innerHTML = '<tr><td colspan="7" class="empty">Пока никто не вошёл. Отправьте ссылку ученикам.</td></tr>'; }
+    if (!rows.length) { tb.innerHTML = '<tr><td colspan="5" class="empty">Пока никто не вошёл. Отправьте ссылку ученикам.</td></tr>'; }
     rows.forEach(function (r) {
       var tr = document.createElement("tr"); tr.className = "row-click" + (sel === r.sid ? " on" : "");
-      tr.innerHTML = "<td></td><td>" + pill(r.auto.o1, 2) + "</td><td>" + pill(r.auto.o2, 2) + "</td><td>" + pill(r.auto.q3sel, 1) + "</td><td><b>" + r.autoScore + "</b></td><td><b>" + r.teacherScore + "</b></td><td><b>" + r.score10 + "</b> / 10</td>";
+      tr.innerHTML = "<td></td><td>" + pill(r.done, r.total) + " из " + r.total + "</td><td><b>" + r.autoScore + "</b></td><td><b>" + r.teacherScore + "</b></td><td><b>" + r.score10 + "</b> / 10</td>";
       tr.children[0].textContent = r.name;
       tr.addEventListener("click", function () { sel = r.sid; draw(rows); detail(); });
       tb.appendChild(tr);
@@ -98,7 +112,7 @@
     if (sel) detail(true);
   }
   function hintFor(key, text) {
-    var low = (text || "").toLowerCase(), h = HINTS[key]; if (!h) return "";
+    var low = (text || "").toLowerCase(), h = ui().hints[key]; if (!h) return "";
     var found = h.filter(function (w) { return low.indexOf(w) > -1; }); return found.length ? "подсказка: найдено «" + found.join("», «") + "»" : "подсказка: ключевых слов нет";
   }
   function detail(soft) {
@@ -107,17 +121,17 @@
     if (soft && box.contains(document.activeElement) && document.activeElement.tagName === "INPUT") return;
     var a = r.answers || {};
     function block(title) { return "<h3 style='margin-top:.8rem'>" + title + "</h3><div class='ans'></div>"; }
-    box.innerHTML = "<h3></h3><p class='hint'>Авто: " + r.autoScore + " · Учитель: " + r.teacherScore + " · Итого: <b>" + r.score10 + "</b> из 10 . Попыток: З1 " + ((a.o1 && a.o1.tries) || 0) + ", З2 " + ((a.o2 && a.o2.tries) || 0) + ".</p>" +
-      block("Этап 1") + block("Задание 3: объяснение") + block("Этап 3") + block("Выходной билет") + block("Подсказки и дополнительные задания");
+    var U = ui();
+    box.innerHTML = "<h3></h3><p class='hint'>Авто: " + r.autoScore + " · Учитель: " + r.teacherScore + " · Итого: <b>" + r.score10 + "</b> из 10.</p>" +
+      U.blocks.map(function (x) { return block(x[0]); }).join("") + block("Выходной билет") + block("Подсказки и дополнительные задания");
     box.querySelector("h3").textContent = r.name;
-    var ans = box.querySelectorAll(".ans");
-    ans[0].textContent = a.s1 || "— нет ответа —"; ans[1].textContent = a.q3exp || "— нет ответа —"; ans[2].textContent = a.s3 || "— нет ответа —";
-    var HN = { s1: "этап 1", o1: "задание 1", o2: "задание 2", q3: "задание 3", s3: "этап 3" };
-    ans[4].textContent = "Открывал(а) подсказки: " + ((a.hints || []).map(function (k) { return HN[k] || k; }).join(", ") || "нет") +
+    var ans = box.querySelectorAll(".ans"), nb = U.blocks.length;
+    U.blocks.forEach(function (x, i) { ans[i].textContent = (typeof a[x[1]] === "string" && a[x[1]]) || "— нет ответа —"; });
+    ans[nb].textContent = ["x1", "x2", "x3"].map(function (k, i) { return (i + 1) + ". " + (a[k] || "—"); }).join("\n");
+    ans[nb + 1].textContent = "Открывал(а) подсказки: " + ((a.hints || []).map(function (k) { return U.hn[k] || k; }).join(", ") || "нет") +
       ["e1", "e2", "e3", "e4"].map(function (k, i) { return a[k] ? "\nДоп. " + (i + 1) + ": " + a[k] : ""; }).join("");
-    ans[3].textContent = ["x1", "x2", "x3"].map(function (k, i) { return (i + 1) + ". " + (a[k] || "—"); }).join("\n") + (Array.isArray(a.goals) ? "\nЦели достигнуты: " + a.goals.reduce(function (s, v) { return s + v; }, 0) + " из 3" : "");
     var cr = document.createElement("div"); cr.innerHTML = "<h3 style='margin-top:.8rem'>Оценка по дескрипторам</h3>";
-    CRIT.forEach(function (c) {
+    U.crit.forEach(function (c) {
       var l = document.createElement("label"); l.className = "graded"; var chk = document.createElement("input"); chk.type = "checkbox"; chk.checked = !!(r.teacher[c[0]]);
       var sp = document.createElement("span"); sp.innerHTML = c[2] + " — <b>1 балл</b><br><span class='hint'>" + hintFor(c[0], a[c[1]]) + "</span>";
       chk.addEventListener("change", function () { post("/api/t/grade", { sid: r.sid, key: c[0], value: chk.checked ? 1 : 0 }).then(poll); });

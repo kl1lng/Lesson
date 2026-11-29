@@ -36,7 +36,7 @@ tr.row-click{cursor:pointer}tr.row-click:hover{background:var(--surface-2)}tr.ro
 </head>
 <body>
 <header class="top">
-  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--primary)"/><path fill="#ffd36b" d="M18 5 8 18h6l-1 9 10-13h-6z"/></svg><div>PhysLab · Учитель<small>Проводники и диэлектрики</small></div></div>
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--primary)"/><path fill="#ffd36b" d="M18 5 8 18h6l-1 9 10-13h-6z"/></svg><div>PhysLab · Учитель<small>Уроки физики 8 класса</small></div></div>
   <div style="flex:1"></div>
   <span class="tag" id="live" hidden><i class="live"></i>обновляется каждые 4 с</span>
   <button class="btn" id="csv" hidden>Скачать таблицу CSV</button>
@@ -58,6 +58,7 @@ tr.row-click{cursor:pointer}tr.row-click:hover{background:var(--surface-2)}tr.ro
     <div class="card" id="sessCard" style="margin-bottom:1rem">
       <div class="bar2">
         <h3 style="margin:0">Сессия</h3>
+        <select id="newLesson" aria-label="Урок" class="sel"><option value="8b-cons">Закон сохранения заряда</option><option value="8b-cond">Проводники и диэлектрики</option></select>
         <select id="newCls" aria-label="Класс" class="sel"><option>8 Б</option><option>8 В</option><option>8 А</option><option>8 Г</option></select>
         <a class="btn" href="index.html" target="_blank" rel="noopener" id="openLesson" style="text-decoration:none;display:inline-block">Открыть урок (слайды) ↗</a>
         <button class="btn primary" id="newSess">Создать новую сессию</button>
@@ -84,8 +85,8 @@ tr.row-click{cursor:pointer}tr.row-click:hover{background:var(--surface-2)}tr.ro
     <div class="layout">
       <div class="card">
         <h3>Класс</h3>
-        <table><thead><tr><th>Ученик</th><th title="Задание 1">З1</th><th title="Задание 2">З2</th><th title="Выбор в задании 3">З3</th><th>Авто</th><th>Учитель</th><th>Итого / 10</th></tr></thead><tbody id="rows"><tr><td colspan="7" class="empty">Пока никто не вошёл</td></tr></tbody></table>
-        <p class="hint">Авто: порядок шагов (до 4) и выбор в задании 3 (1), максимум 5. Учитель: этап 1 (2), объяснение к заданию 3 (1), этап 3 (2).</p>
+        <table><thead><tr><th>Ученик</th><th>Задания</th><th>Авто</th><th>Учитель</th><th>Итого / 10</th></tr></thead><tbody id="rows"><tr><td colspan="5" class="empty">Пока никто не вошёл</td></tr></tbody></table>
+        <p class="hint">Авто — задания, которые проверила платформа; Учитель — баллы по дескрипторам (отметьте в карточке ученика справа).</p>
       </div>
       <div class="card" id="detail"><h3>Выберите ученика в таблице</h3><p class="empty">Здесь появятся его ответы и критерии для оценки.</p></div>
     </div>
