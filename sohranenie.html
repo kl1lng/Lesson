@@ -9,8 +9,9 @@
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/lesson.css">
+<link rel="stylesheet" href="css/xl.css">
 <style>
-.formula{font-size:2.6rem;font-weight:800;color:var(--title);text-align:center;margin:.3rem 0;letter-spacing:.02em}
+.formula{font-size:2.1rem;font-weight:800;color:var(--title);text-align:center;margin:.3rem 0;letter-spacing:.02em}
 .qa{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
 .qa .panel .ans{display:none;color:var(--ok);font-weight:650}
 .qa .panel.open .ans{display:block}
@@ -20,7 +21,7 @@
 .numin{font:inherit;font-size:1.3rem;width:8rem;padding:.4rem .6rem;border:2px solid var(--line);border-radius:10px}
 </style>
 </head>
-<body class="lesson">
+<body class="lesson xl">
 <a class="skip" href="#main">К содержимому</a>
 <header class="top">
   <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--primary)"/><path fill="#ffd36b" d="M18 5 8 18h6l-1 9 10-13h-6z"/></svg><div>PhysLab<small>Физика 8 · Закон сохранения заряда</small></div></div>
@@ -59,9 +60,9 @@
   <h1 class="title big">Цели урока</h1>
   <p class="sub">К этому слайду вернёмся в конце урока.</p>
   <div class="cols c3 grow" style="margin-top:.4rem">
-    <div class="panel"><h3>1</h3><p class="big">Сформулировать закон сохранения электрического заряда.</p><p class="tag">8.4.1.4</p></div>
-    <div class="panel"><h3>2</h3><p class="big">Рассчитать заряды тел до и после соприкосновения.</p><p class="tag">8.4.1.4</p></div>
-    <div class="panel"><h3>3</h3><p class="big">Объяснить, почему при электризации заряд не создаётся и не исчезает.</p><p class="tag">8.4.1.4</p></div>
+    <div class="panel center"><h3>1</h3><p class="big">Сформулировать закон сохранения электрического заряда.</p><p class="tag">8.4.1.4</p></div>
+    <div class="panel center"><h3>2</h3><p class="big">Рассчитать заряды тел до и после соприкосновения.</p><p class="tag">8.4.1.4</p></div>
+    <div class="panel center"><h3>3</h3><p class="big">Объяснить, почему при электризации заряд не создаётся и не исчезает.</p><p class="tag">8.4.1.4</p></div>
   </div>
   <div class="panel"><h3>Баллы за урок: 10</h3>
     <p><span class="pts">Этап 1 · 2 балла</span> знание и понимание · <span class="pts">Этап 2 · 6 баллов</span> три задачи по 2 балла · <span class="pts">Этап 3 · 2 балла</span> анализ и оценка</p>
@@ -73,24 +74,44 @@
   <h1 class="title">Что мы уже знаем?</h1>
   <p class="sub">Ответьте устно, потом нажмите на карточку, чтобы проверить.</p>
   <div class="qa grow" id="qa">
-    <div class="panel"><h3>Какие частицы переходят с тела на тело при электризации?</h3><p class="ans">Электроны. Протоны находятся в ядре и не переходят.</p></div>
-    <div class="panel"><h3>Как заряжено тело, которое потеряло электроны?</h3><p class="ans">Положительно: протонов стало больше, чем электронов.</p></div>
-    <div class="panel"><h3>Почему атом нейтрален?</h3><p class="ans">Число протонов в ядре равно числу электронов.</p></div>
-    <div class="panel"><h3>По каким телам заряд переходит с одного тела на другое?</h3><p class="ans">По проводникам: металлы, растворы, тело человека.</p></div>
+    <div class="panel center"><h3>Какие частицы переходят с тела на тело при электризации?</h3><p class="ans">Электроны. Протоны находятся в ядре и не переходят.</p></div>
+    <div class="panel center"><h3>Как заряжено тело, которое потеряло электроны?</h3><p class="ans">Положительно: протонов стало больше, чем электронов.</p></div>
+    <div class="panel center"><h3>Почему атом нейтрален?</h3><p class="ans">Число протонов в ядре равно числу электронов.</p></div>
+    <div class="panel center"><h3>По каким телам заряд переходит с одного тела на другое?</h3><p class="ans">По проводникам: металлы, растворы, тело человека.</p></div>
   </div>
 </section>
 
 <section class="slide" data-title="Закон">
   <p class="kick">Новая информация · 9 минут</p>
   <h1 class="title">Закон сохранения электрического заряда</h1>
-  <div class="panel" style="align-items:center"><p class="big" style="text-align:center">Алгебраическая сумма зарядов, составляющих <b>замкнутую систему</b>, остаётся неизменной при любых взаимодействиях зарядов этой системы.</p>
-    <p class="formula">q<sub>1</sub> + q<sub>2</sub> + … + q<sub>n</sub> = const</p></div>
-  <div class="cols c3 grow">
-    <div class="panel"><h3>Замкнутая система</h3><p>Тела взаимодействуют друг с другом и <b>не обмениваются зарядами</b> с другими, окружающими их телами.</p></div>
-    <div class="panel"><h3>При электризации</h3><p>Заряд не создаётся и не исчезает: <b>сколько электронов ушло</b> с одного тела, <b>столько пришло</b> на другое. Тела получают равные заряды противоположного знака.</p></div>
-    <div class="panel"><h3>Это опытный факт</h3><p>Закон подтверждён многочисленными опытами (впервые проверен М. Фарадеем) и выполняется даже при превращениях элементарных частиц.</p></div>
+  <div class="panel" style="align-items:center;gap:.2rem"><p class="big" style="text-align:center">Алгебраическая сумма зарядов, составляющих <b>замкнутую систему</b>, остаётся неизменной при любых взаимодействиях зарядов этой системы.</p>
+    <p class="formula">q<sub>1</sub> + q<sub>2</sub> + … + q<sub>n</sub> = const</p><p class="mini-note">Это опытный факт: закон подтверждён многочисленными опытами (впервые проверен М. Фарадеем).</p></div>
+  <div class="cols grow" style="grid-template-columns:1.3fr 1fr">
+    <div class="panel viz replay" title="Нажмите, чтобы повторить"><svg viewBox="0 0 640 385" role="img" aria-label="Стеклянную палочку трут о шёлк: три электрона переходят со стекла на шёлк. До трения заряды 0 и 0, после +3e и −3e, сумма остаётся 0.">
+  <text class="hd sooner" x="20" y="36" style="--d:2s">До трения</text><text class="hd later" x="20" y="36" style="--d:2.3s">После трения</text>
+  <rect class="rod" x="40" y="58" width="370" height="64" rx="32"/>
+  <path class="silk" d="M40 210 q46 -18 92.5 0 t92.5 0 t92.5 0 t92.5 0 v118 h-370 z"/>
+  <g class="chg"><g class="p"><circle cx="90" cy="90" r="17"/><text x="90" y="90">+</text></g><g class="p"><circle cx="190" cy="90" r="17"/><text x="190" y="90">+</text></g><g class="p"><circle cx="290" cy="90" r="17"/><text x="290" y="90">+</text></g><g class="p"><circle cx="90" cy="245" r="17"/><text x="90" y="245">+</text></g><g class="p"><circle cx="190" cy="245" r="17"/><text x="190" y="245">+</text></g><g class="p"><circle cx="290" cy="245" r="17"/><text x="290" y="245">+</text></g><g class="e"><circle cx="140" cy="245" r="17"/><text x="140" y="245">−</text></g><g class="e"><circle cx="240" cy="245" r="17"/><text x="240" y="245">−</text></g><g class="e"><circle cx="340" cy="245" r="17"/><text x="340" y="245">−</text></g><g class="e fly" style="--dx:-25px;--dy:210px;--d:1.00s"><circle cx="140" cy="90" r="17"/><text x="140" y="90">−</text></g><g class="e fly" style="--dx:-25px;--dy:210px;--d:1.25s"><circle cx="240" cy="90" r="17"/><text x="240" y="90">−</text></g><g class="e fly" style="--dx:-25px;--dy:210px;--d:1.50s"><circle cx="340" cy="90" r="17"/><text x="340" y="90">−</text></g></g>
+  <text class="lbl mid" x="530" y="72">стекло</text>
+  <text class="val mid sooner" x="530" y="110" style="--d:2.4s">0</text><text class="val mid pos later" x="530" y="110">+3e</text>
+  <text class="lbl mid" x="530" y="238">шёлк</text>
+  <text class="val mid sooner" x="530" y="276" style="--d:2.4s">0</text><text class="val mid neg later" x="530" y="276">−3e</text>
+  <text class="val mid sooner" x="320" y="372" style="--d:2.4s;font-size:26px">Сумма: 0 + 0 = 0</text>
+  <text class="val mid later" x="320" y="372" style="--d:2.8s;font-size:26px">Сумма: (+3e) + (−3e) = 0</text>
+</svg><p class="cap">Сколько электронов ушло со стекла, столько пришло на шёлк. Нажмите на схему, чтобы повторить.</p></div>
+    <div style="display:flex;flex-direction:column;gap:.55rem;min-height:0">
+      <div class="panel viz" style="flex:1"><h3>Замкнутая система</h3><svg viewBox="0 0 420 205" role="img" aria-label="Замкнутая система: тела внутри границы обмениваются зарядами только между собой; через границу заряд не проходит.">
+  <rect class="bound" x="8" y="10" width="282" height="180" rx="26"/>
+  <text class="lbl mid" x="149" y="40" style="font-size:19px">замкнутая система</text>
+  <circle class="metal" cx="70" cy="112" r="30"/><circle class="metal" cx="226" cy="112" r="30"/>
+  <path class="arrow" d="M108 104 h80 m-12 -10 l12 10 l-12 10 M188 122 h-80 m12 -10 l-12 10 l12 10"/>
+  <circle class="metal" cx="380" cy="112" r="28"/>
+  <path class="line" d="M262 112 h80" stroke-dasharray="6 6"/><path class="cross" d="M276 98 l28 28 M304 98 l-28 28"/>
+  <text class="lbl mid" x="149" y="172" style="font-size:18px">обмен внутри</text><text class="lbl mid" x="372" y="172" style="font-size:18px">наружу —</text><text class="lbl mid" x="372" y="194" style="font-size:18px">нет</text>
+</svg><p>Тела обмениваются зарядами <b>только между собой</b>.</p></div>
+      <p class="note" style="margin:0"><b>Запиши в тетрадь:</b> формулировку закона, формулу и определение замкнутой системы.</p>
+    </div>
   </div>
-  <p class="note"><b>Запиши в тетрадь:</b> формулировку закона, формулу q<sub>1</sub> + q<sub>2</sub> + … + q<sub>n</sub> = const и определение замкнутой системы.</p>
 </section>
 
 <section class="slide" data-title="Опыт: трение" style="--svgh:44vh">
@@ -150,7 +171,7 @@
   <h1 class="title">Закон сохранения заряда</h1>
   <p class="sub">Сформулируйте закон сохранения электрического заряда и объясните, что такое замкнутая система (учебник 1, стр. 120).</p>
   <div class="cols grow" style="grid-template-columns:1.2fr 1fr">
-    <div class="panel"><p class="big">Ответ пишите в телефоне (раздел «Этап 1») или в тетради.</p></div>
+    <div class="panel center" style="gap:1.2rem"><div class="phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3"/></svg><p class="big">Ответ пишите в телефоне (раздел «Этап 1») или в тетради.</p></div><div class="timer" data-min="3"></div></div>
     <div class="panel"><h3>Дескрипторы</h3><p class="fraghint">Дескрипторы откроются, когда задание будет выполнено (кнопка «вперёд» на кликере).</p><div class="frag">
       <p class="desc"><span>• формулирует закон: алгебраическая сумма зарядов замкнутой системы не меняется, записывает q<sub>1</sub> + q<sub>2</sub> + … + q<sub>n</sub> = const — <b>1 балл</b></span></p>
       <p class="desc"><span>• объясняет: в замкнутой системе тела обмениваются зарядами только между собой — <b>1 балл</b></span></p></div></div>
@@ -163,7 +184,14 @@
   <h1 class="title">Две капли с зарядами +5e и −3e соединились. Каким стал заряд получившейся капли?</h1>
   <p class="sub">Учебник 2, стр. 87, вопрос 9. Ответ вводите в телефоне.</p>
   <div class="cols grow" style="grid-template-columns:1.2fr 1fr">
-    <div class="panel"><p class="big">Подсказка к записи: q = q<sub>1</sub> + q<sub>2</sub> (с учётом знаков).</p></div>
+    <div class="panel viz"><svg viewBox="0 0 660 270" role="img" aria-label="Капля с зарядом +5e и капля с зарядом −3e сливаются. Заряд новой капли неизвестен.">
+  <circle class="q-pos pop" cx="105" cy="115" r="80" style="--d:.2s"/><text class="val mid pos" x="105" y="126" style="font-size:40px">+5e</text>
+  <text class="val mid" x="215" y="128" style="font-size:44px">+</text>
+  <circle class="q-neg pop" cx="315" cy="115" r="64" style="--d:.5s"/><text class="val mid neg" x="315" y="126" style="font-size:36px">−3e</text>
+  <text class="val mid" x="423" y="128" style="font-size:44px">=</text>
+  <circle class="q-unk pop" cx="550" cy="115" r="92" style="--d:.8s"/><text class="val mid" x="550" y="134" style="font-size:56px">?</text>
+  <text class="lbl mid" x="105" y="250">капля 1</text><text class="lbl mid" x="315" y="250">капля 2</text><text class="lbl mid" x="550" y="250">новая капля</text>
+</svg><p class="cap">Запись: q = q<sub>1</sub> + q<sub>2</sub> (с учётом знаков)</p><div class="timer compact" data-min="8" title="Время на весь этап 2"></div></div>
     <div class="panel"><h3>Дескрипторы</h3><p class="fraghint">Дескрипторы откроются после решения.</p><div class="frag">
       <p class="desc"><span>• записывает сумму зарядов: q = +5e + (−3e) — <b>1 балл</b></span></p><p class="desc"><span>• получает +2e — <b>1 балл</b> (проверяет платформа)</span></p></div></div>
   </div>
@@ -175,7 +203,14 @@
   <h1 class="title">При электризации трением с одного тела на другое «убежало» 1000 электронов. Каким стал заряд этого тела? Справедлив ли закон сохранения заряда?</h1>
   <p class="sub">Учебник 2, стр. 87, вопрос 6. Выбор делаете в телефоне.</p>
   <div class="cols grow" style="grid-template-columns:1.2fr 1fr">
-    <div class="panel"><p class="big">Подумайте: тело потеряло отрицательные частицы. Какой заряд у второго тела? Чему равна сумма?</p></div>
+    <div class="panel viz"><svg viewBox="0 0 660 290" role="img" aria-label="С тела 1 на тело 2 переходят 1000 электронов. Заряды тел после этого неизвестны.">
+  <text class="lbl mid" x="115" y="40">тело 1</text><text class="lbl mid" x="545" y="40">тело 2</text>
+  <rect class="body" x="25" y="60" width="180" height="170" rx="22"/><rect class="body" x="455" y="60" width="180" height="170" rx="22"/>
+  <text class="val mid" x="115" y="160" style="font-size:56px">?</text><text class="val mid" x="545" y="160" style="font-size:56px">?</text>
+  <path class="arrow" d="M220 190 h220 m-16 -12 l16 12 l-16 12"/>
+  <text class="lbl mid" x="330" y="225" style="fill:var(--neg)">1000 электронов</text><g class="chg stream" style="--sx:180px;--d:0.00s"><g class="e"><circle cx="232" cy="150" r="15"/><text x="232" y="150" style="font-size:20px">−</text></g></g><g class="chg stream" style="--sx:180px;--d:0.52s"><g class="e"><circle cx="232" cy="150" r="15"/><text x="232" y="150" style="font-size:20px">−</text></g></g><g class="chg stream" style="--sx:180px;--d:1.04s"><g class="e"><circle cx="232" cy="150" r="15"/><text x="232" y="150" style="font-size:20px">−</text></g></g><g class="chg stream" style="--sx:180px;--d:1.56s"><g class="e"><circle cx="232" cy="150" r="15"/><text x="232" y="150" style="font-size:20px">−</text></g></g><g class="chg stream" style="--sx:180px;--d:2.08s"><g class="e"><circle cx="232" cy="150" r="15"/><text x="232" y="150" style="font-size:20px">−</text></g></g>
+  <text class="lbl mid" x="115" y="275" style="font-size:19px">до трения: 0</text><text class="lbl mid" x="545" y="275" style="font-size:19px">до трения: 0</text>
+</svg><p class="cap">Тело 1 потеряло отрицательные частицы. Какой заряд у тела 2? Чему равна сумма?</p></div>
     <div class="panel"><h3>Дескрипторы</h3><p class="fraghint">Дескрипторы откроются после решения.</p><div class="frag">
       <p class="desc"><span>• определяет заряд тела +1000e (второе тело −1000e) — <b>1 балл</b></span></p><p class="desc"><span>• делает вывод: сумма 0, как до трения, закон выполняется — <b>1 балл</b></span></p></div></div>
   </div>
@@ -187,7 +222,10 @@
   <h1 class="title">Два одинаковых металлических шарика имеют заряды −6 нКл и +2 нКл. Их привели в контакт и развели. Какой заряд у каждого шарика?</h1>
   <p class="sub">Ответ вводите в телефоне: суммарный заряд и заряд каждого шарика.</p>
   <div class="cols grow" style="grid-template-columns:1.2fr 1fr">
-    <div class="panel"><p class="big">Одинаковые шарики делят общий заряд поровну (вспомните опыт с электрометрами).</p></div>
+    <div class="panel viz"><svg viewBox="0 0 700 290" role="img" aria-label="Одинаковые металлические шарики с зарядами −6 нКл и +2 нКл приводят в контакт и разводят. Заряды после неизвестны."><g class="touch" style="--tx:21px"><line class="stand" x1="110" y1="170" x2="110" y2="235"/><line class="stand" x1="80" y1="235" x2="140" y2="235"/><circle class="q-neg" cx="110" cy="110" r="60"/><text class="val mid neg" x="110" y="120" style="font-size:26px">−6 нКл</text></g><g class="touch" style="--tx:-21px"><line class="stand" x1="272" y1="170" x2="272" y2="235"/><line class="stand" x1="242" y1="235" x2="302" y2="235"/><circle class="q-pos" cx="272" cy="110" r="60"/><text class="val mid pos" x="272" y="120" style="font-size:26px">+2 нКл</text></g>
+  <path class="arrow" d="M375 110 h60 m-16 -12 l16 12 l-16 12"/><g><line class="stand" x1="520" y1="166" x2="520" y2="235"/><line class="stand" x1="490" y1="235" x2="550" y2="235"/><circle class="q-unk" cx="520" cy="110" r="56"/><text class="val mid " x="520" y="120" style="font-size:48px">?</text></g><g><line class="stand" x1="640" y1="166" x2="640" y2="235"/><line class="stand" x1="610" y1="235" x2="670" y2="235"/><circle class="q-unk" cx="640" cy="110" r="56"/><text class="val mid " x="640" y="120" style="font-size:48px">?</text></g>
+  <text class="lbl mid" x="191" y="275">до контакта</text><text class="lbl mid" x="580" y="275">после</text>
+</svg><p class="cap">Одинаковые шарики делят общий заряд поровну (вспомните опыт с электрометрами).</p></div>
     <div class="panel"><h3>Дескрипторы</h3><p class="fraghint">Дескрипторы откроются после решения.</p><div class="frag">
       <p class="desc"><span>• находит суммарный заряд −6 + 2 = −4 нКл — <b>1 балл</b></span></p><p class="desc"><span>• делит поровну: у каждого −2 нКл — <b>1 балл</b></span></p></div></div>
   </div>
@@ -199,7 +237,7 @@
   <h1 class="title">Возможен ли процесс, который не подчиняется закону сохранения заряда? Докажите.</h1>
   <p class="sub">Учебник 2, стр. 87, вопрос 4. Ответ пишите в телефоне.</p>
   <div class="cols grow" style="grid-template-columns:1.2fr 1fr">
-    <div class="panel"><p class="big">Вспомните опыты урока: трение, два электрометра, слияние капель. Что было с суммой зарядов? А когда электрометра коснулись рукой — система была замкнутой?</p></div>
+    <div class="panel center" style="gap:.9rem"><p class="big">Вспомните опыты урока. Что было с суммой зарядов?</p><ul class="big" style="margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.3rem"><li>трение стекла о шёлк</li><li>два электрометра, соединённые металлом</li><li>слияние двух капель</li><li>электрометра коснулись рукой — система замкнута?</li></ul><div class="timer" data-min="3"></div></div>
     <div class="panel"><h3>Дескрипторы</h3><p class="fraghint">Дескрипторы откроются после выполнения.</p><div class="frag">
       <p class="desc"><span>• отвечает, что такого процесса неизвестно, закон подтверждён многочисленными опытами — <b>1 балл</b></span></p>
       <p class="desc"><span>• обосновывает примером: при электризации сколько электронов ушло, столько пришло; сумма зарядов не меняется — <b>1 балл</b></span></p></div></div>
@@ -230,5 +268,6 @@
 <script src="js/util.js"></script>
 <script src="js/labs2.js"></script>
 <script src="js/sohranenie.js"></script>
+<script src="js/viz2.js"></script>
 </body>
 </html>

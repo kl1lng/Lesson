@@ -1,0 +1,113 @@
+/* Крупный масштаб для доски (урок 2): текст читается с последней парты, панели не растягиваются пустыми,
+   на месте пустоты — схемы с анимацией. Цвета только из tokens.css. */
+html{font-size:clamp(15px,2.75vh,40px)}
+body.xl .title{font-size:1.55rem;line-height:1.12}
+body.xl .title.big{font-size:2.05rem}
+body.xl .kick{font-size:.62rem}
+body.xl .sub{font-size:.9rem;max-width:none}
+body.xl .panel{padding:.55rem .8rem;border-radius:16px}
+body.xl .panel h3{font-size:1.1rem}
+body.xl .panel p,body.xl .note,body.xl .panel li{font-size:1rem}
+body.xl .big,body.xl .panel .big{font-size:1.1rem}
+body.xl .formula{font-size:2rem!important;margin:0!important}
+body.xl .mini-note,body.xl .panel .mini-note{font-size:.8rem}
+body.xl .fraghint,body.xl .panel .fraghint{font-size:.8rem}
+body.xl .desc span{font-size:1rem}
+body.xl .opts .opt{font-size:1rem;padding:.6rem .9rem}
+body.xl .btn{font-size:.8rem}
+body.xl .tag,body.xl .pts{font-size:.62rem}
+body.xl:not(.chrome) .slide:not(.deck) .kick{padding-right:9rem}
+body.xl .answer{font-size:.75rem;padding:.4rem .8rem;margin-top:0}
+/* текстовые панели внутри растянутой сетки держат содержимое по центру, а не прилипают к верху */
+body.xl .grow>.panel.center{justify-content:center}
+
+/* ---------- схемы ---------- */
+.viz{display:flex;flex-direction:column;min-height:0;gap:.3rem}
+.viz svg{flex:1;min-height:0;width:100%;height:100%;display:block}
+.viz .cap,.panel .viz .cap,.viz p.cap{font-size:.9rem;color:var(--ink-2);text-align:center;margin:0}
+.viz text{font-family:var(--font);fill:var(--ink)}
+.viz .lbl{font-size:22px;font-weight:700;fill:var(--ink-2)}
+.viz .hd{font-size:26px;font-weight:800;fill:var(--title)}
+.viz .val{font-size:30px;font-weight:800}
+.viz .pos{fill:var(--pos)}.viz .neg{fill:var(--neg)}
+.viz .q-pos{fill:var(--pos-soft);stroke:var(--pos);stroke-width:3}
+.viz .q-neg{fill:var(--neg-soft);stroke:var(--neg);stroke-width:3}
+.viz .q-unk{fill:var(--surface-2);stroke:var(--ink-2);stroke-width:3;stroke-dasharray:8 7}
+.viz .rod{fill:var(--glass);stroke:var(--glass-line);stroke-width:3}
+.viz .silk{fill:var(--brass-soft);stroke:var(--brass);stroke-width:3}
+.viz .body{fill:var(--surface-2);stroke:var(--ink-2);stroke-width:3}
+.viz .metal{fill:var(--surface-3);stroke:var(--ink-2);stroke-width:3}
+.viz .stand{stroke:var(--ink-2);stroke-width:5;stroke-linecap:round}
+.viz .line{stroke:var(--ink-2);stroke-width:3;fill:none;stroke-linecap:round}
+.viz .arrow{stroke:var(--primary);stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.viz .bound{fill:var(--primary-soft);fill-opacity:.35;stroke:var(--primary);stroke-width:3;stroke-dasharray:12 9}
+.viz .cross{stroke:var(--bad);stroke-width:6;stroke-linecap:round}
+.viz .okmark{stroke:var(--ok);stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.viz .chg circle{stroke-width:2.5}
+.viz .chg .p circle{fill:var(--pos-soft);stroke:var(--pos)}
+.viz .chg .e circle{fill:var(--neg-soft);stroke:var(--neg)}
+.viz .chg text{font-size:24px;font-weight:800;text-anchor:middle;dominant-baseline:central}
+.viz .chg .p text{fill:var(--pos)}.viz .chg .e text{fill:var(--neg)}
+.viz .mid{text-anchor:middle}
+.viz.replay{cursor:pointer}
+
+/* анимации запускаются заново при каждом показе слайда (display:none → flex) и по щелчку (класс .again) */
+@keyframes fly{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--dy))}}
+@keyframes show{from{opacity:0}to{opacity:1}}
+@keyframes hide{from{opacity:1}to{opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes touch{0%,15%{transform:none}40%,60%{transform:translateX(var(--tx))}85%,100%{transform:none}}
+@keyframes stream{0%{transform:translateX(0);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateX(var(--sx));opacity:0}}
+.slide.active .viz .fly{animation:fly 1.1s var(--ease) both;animation-delay:var(--d,1s)}
+.slide.active .viz .later{animation:show .6s ease both;animation-delay:var(--d,2.6s)}
+.slide.active .viz .sooner{animation:hide .5s ease both;animation-delay:var(--d,2.4s)}
+.slide.active .viz .pop{transform-box:fill-box;transform-origin:center;animation:pop .6s var(--ease) both;animation-delay:var(--d,.2s)}
+.slide.active .viz .touch{animation:touch 4s var(--ease) infinite;animation-delay:1s}
+.slide.active .viz .stream{animation:stream 2.6s linear infinite;animation-delay:var(--d,0s)}
+.viz.again *{animation:none!important}
+@media (prefers-reduced-motion:reduce){
+  .slide.active .viz *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}
+  .slide.active .viz .touch,.slide.active .viz .stream{animation:none!important}
+}
+
+/* ---------- таймер этапа ---------- */
+.timer{display:flex;align-items:center;gap:.8rem;justify-content:center;background:none;border:0;padding:0;min-width:0}
+.timer svg{width:5.2rem;height:5.2rem;flex:none}
+.timer .ring-bg{fill:none;stroke:var(--surface-3);stroke-width:10}
+.timer .ring{fill:none;stroke:var(--primary);stroke-width:10;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1s linear}
+.timer.done .ring{stroke:var(--bad)}
+.timer .tt{font-size:1.6rem;font-weight:800;color:var(--title);font-variant-numeric:tabular-nums;min-width:4.2ch}
+.timer.done .tt{color:var(--bad)}
+.timer .tb{display:flex;flex-direction:column;gap:.3rem}
+.timer.compact svg{width:3.4rem;height:3.4rem}
+.timer.compact .tt{font-size:1.15rem}
+.phone{display:flex;align-items:center;gap:.8rem}
+.phone svg{width:3.2rem;height:3.2rem;flex:none;stroke:var(--primary);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- лаборатории на всю доступную высоту ---------- */
+body.xl .cols:has(>.lab){grid-template-columns:1.85fr 1fr!important;align-items:stretch!important}
+body.xl .cols.c2:has(>.lab){grid-template-columns:1fr 1.25fr!important}
+body.xl .cols.c2:has(>.lab)>div:first-child{justify-content:center}
+body.xl .lab{min-height:0}
+body.xl .lab>div[id]{flex:1;min-height:0;display:flex;flex-direction:column}
+body.xl .lab .stage{flex:1;min-height:0;position:relative}
+body.xl .lab .stage svg{position:absolute;inset:0;width:100%;height:100%;max-height:none}
+body.xl .lab svg text.sign{font-size:30px;font-weight:800}
+body.xl .lab .feedback{font-size:.95rem}
+body.xl .lab-head,body.xl .ctl{gap:.45rem}
+
+/* ---------- отдельные слайды ---------- */
+body.xl .slide[data-title="Цели и баллы"] .cols .panel h3{font-size:2.6rem;line-height:1}
+body.xl .slide[data-title="Цели и баллы"] .cols .panel .big{font-size:1.3rem}
+body.xl #qa .panel h3{font-size:1.3rem}
+body.xl #qa .panel .ans{font-size:1.15rem}
+body.xl .opts .opt{font-size:1.5rem;padding:1rem 1.3rem}
+body.xl .opts .opt .k{font-size:1.1rem}
+body.xl .panel .big li,body.xl ol.big li,body.xl ul.big li{font-size:inherit}
+/* задания: схеме больше места, панели дескрипторов меньше */
+body.xl .cols.grow[style*="1.2fr 1fr"]{grid-template-columns:1.55fr 1fr!important}
+body.xl .slide[data-title="Закон"] .cols.grow{grid-template-columns:1.45fr 1fr!important}
+body.xl .opts.grow{align-content:stretch!important;grid-auto-rows:1fr;gap:1rem}
+body.xl .opts.grow .opt{font-size:1.9rem}
+body.xl .slide[data-title="Закон"] .formula+.mini-note{text-align:center}
+body.xl .opts.grow .opt{display:flex;align-items:center;gap:.9rem;text-align:left}
