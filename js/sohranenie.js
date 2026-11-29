@@ -32,9 +32,9 @@
   $("#guessBtn").addEventListener("click", function () { $("#topicReveal").classList.add("on"); });
 
   /* ---------- лаборатории ---------- */
-  var r1 = new PL.RubLab($("#rub1"), { msg: $("#r1Msg") });
+  var r1 = new PL.RubLab($("#rub1"), { msg: $("#r1Msg"), photos: $("#r1Photos") });
   $("#r1Rub").addEventListener("click", function () { r1.rub(); }); $("#r1Reset").addEventListener("click", function () { r1.setPair("glass"); });
-  var r2 = new PL.RubLab($("#rub2"), { msg: $("#r2Msg") });
+  var r2 = new PL.RubLab($("#rub2"), { msg: $("#r2Msg"), photos: $("#r2Photos") });
   $("#r2Rub").addEventListener("click", function () { r2.rub(); }); $("#r2Reset").addEventListener("click", function () { r2.setPair(r2.pair); });
   $$("#pairSeg button").forEach(function (b) { b.addEventListener("click", function () { $$("#pairSeg button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); r2.setPair(b.dataset.p); }); });
   var tm = new PL.TwoMeters($("#meters"), { msg: $("#mMsg"), sum: $("#mSum") });

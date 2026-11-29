@@ -15,47 +15,86 @@
   }
 
   /* ================= Трение: считаем заряды ================= */
+  /* Палочки нарисованы объёмными (стекло прозрачное, эбонит чёрный блестящий), ткань и мех — фото (Wikimedia Commons, см. credits.html). */
   var PAIRS = {
-    glass: { a: "стеклянная палочка", b: "шёлк", from: "a", fillA: "#cfe6ff", fillB: "#e8d6f5" },   // электроны уходят со стекла на шёлк
-    ebonite: { a: "эбонитовая палочка", b: "мех", from: "b", fillA: "#2b2730", fillB: "#c9a37a" }   // электроны уходят с меха на эбонит
+    glass: { a: "стеклянная палочка", b: "шёлк", from: "a", rod: "gGlass", cloth: "pSilk",
+      photos: [["img/materials/glassrod.jpg", "стеклянные палочки"], ["img/materials/silk.jpg", "шёлк"]] },     // электроны уходят со стекла на шёлк
+    ebonite: { a: "эбонитовая палочка", b: "мех", from: "b", rod: "gEbon", cloth: "pFur",
+      photos: [["img/materials/fur.jpg", "мех (кролик)"]], note: "Эбонит — твёрдая чёрная резина; из него делают палочки для опытов и корпуса ручек." }  // электроны уходят с меха на эбонит
   };
+  var uidN = 0;
+  function badges(g, n, x0, x1, ys) {                // кружки со знаками «+»/«−», хорошо видны и на фото
+    g.innerHTML = ""; var k = Math.min(Math.abs(Math.round(n)), 12), s = n > 0 ? "+" : "−", col = n > 0 ? "var(--pos)" : "var(--neg)";
+    var rows = ys.length, per = Math.ceil(k / rows) || 1;
+    for (var i = 0; i < k; i++) {
+      var r = Math.floor(i / per), c = i % per, cnt = Math.min(per, k - r * per), x = x0 + (c + .5) * (x1 - x0) / Math.max(cnt, 1), y = ys[r];
+      var b = mk("g", { class: "badge" }, g);
+      mk("circle", { cx: x, cy: y, r: 13, fill: "#fff", stroke: col, "stroke-width": 2.5 }, b);
+      var t = mk("text", { x: x, y: y + 1, "text-anchor": "middle", "dominant-baseline": "central", "font-size": 22, "font-weight": 800, fill: col }, b); t.textContent = s;
+    }
+  }
   function RubLab(host, o) {
-    o = o || {}; var self = this; host.innerHTML = "";
-    this.pair = "glass"; this.n = 0;
+    o = o || {}; host.innerHTML = "";
+    this.pair = "glass"; this.n = 0; var u = "rl" + (++uidN) + "-";
     var st = PL.el("div", { class: "stage" }, host);
-    var s = this.svg = mk("svg", { viewBox: "0 0 640 330", role: "img", "aria-label": "Электризация трением: подсчёт зарядов" }, st);
-    this.rodBody = mk("rect", { x: 70, y: 60, width: 300, height: 46, rx: 23, stroke: "#4b6a8f", "stroke-width": 2 }, s);
-    this.rodTxt = mk("text", { x: 220, y: 135, "text-anchor": "middle", "font-size": 18, "font-weight": 700, fill: "var(--ink)" }, s);
-    this.rodSg = mk("g", {}, s);
-    this.cloth = mk("path", { d: "M90,190 q120,-24 240,0 l12,90 q-132,22 -264,0 Z", stroke: "#6b82a8", "stroke-width": 2 }, s);
-    this.clothTxt = mk("text", { x: 220, y: 305, "text-anchor": "middle", "font-size": 18, "font-weight": 700, fill: "var(--ink)" }, s);
+    var s = this.svg = mk("svg", { viewBox: "0 0 640 340", role: "img", "aria-label": "Электризация трением: подсчёт зарядов" }, st);
+    s.innerHTML = '<defs>' +
+      '<linearGradient id="' + u + 'gGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4fbff"/><stop offset=".22" stop-color="#ffffff"/><stop offset=".45" stop-color="#cfe7f7"/><stop offset=".8" stop-color="#a9cfe9"/><stop offset="1" stop-color="#e6f4fd"/></linearGradient>' +
+      '<linearGradient id="' + u + 'gEbon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5662"/><stop offset=".22" stop-color="#8d8996"/><stop offset=".4" stop-color="#26232b"/><stop offset=".85" stop-color="#0d0c10"/><stop offset="1" stop-color="#3a3740"/></linearGradient>' +
+      '<pattern id="' + u + 'pSilk" width="1" height="1" patternContentUnits="objectBoundingBox"><image href="img/materials/silk_tex.jpg" width="1" height="1" preserveAspectRatio="xMidYMid slice"/></pattern>' +
+      '<pattern id="' + u + 'pFur" width="1" height="1" patternContentUnits="objectBoundingBox"><image href="img/materials/fur.jpg" width="1" height="1" preserveAspectRatio="xMidYMid slice"/></pattern>' +
+      '<filter id="' + u + 'sh" x="-10%" y="-30%" width="120%" height="180%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-opacity=".25"/></filter></defs>';
+    this.u = u;
+    this.cloth = mk("path", { d: "M50,178 q90,-26 180,0 t180,0 l6,118 q-96,20 -186,4 t-180,-4 Z", stroke: "rgba(0,0,0,.25)", "stroke-width": 2, filter: "url(#" + u + "sh)" }, s);
     this.clothSg = mk("g", {}, s);
+    this.clothTxt = mk("text", { x: 230, y: 334, "text-anchor": "middle", "font-size": 19, "font-weight": 800, fill: "var(--ink)" }, s);
+    this.rodG = mk("g", {}, s);
+    this.rodBody = mk("rect", { x: 55, y: 42, width: 350, height: 44, rx: 22, stroke: "rgba(40,70,100,.55)", "stroke-width": 2, filter: "url(#" + u + "sh)" }, this.rodG);
+    this.rodShine = mk("rect", { x: 75, y: 50, width: 310, height: 7, rx: 3.5, fill: "#fff", opacity: .75 }, this.rodG);
+    this.rodSg = mk("g", {}, this.rodG);
+    this.rodTxt = mk("text", { x: 230, y: 116, "text-anchor": "middle", "font-size": 19, "font-weight": 800, fill: "var(--ink)" }, s);
     /* табло */
-    var bx = mk("g", { transform: "translate(420 40)" }, s);
-    mk("rect", { width: 200, height: 250, rx: 16, fill: "var(--surface-2)", stroke: "var(--line)", "stroke-width": 2 }, bx);
-    var lbl = function (y, t, big) { var e = mk("text", { x: 100, y: y, "text-anchor": "middle", "font-size": big ? 30 : 15, "font-weight": big ? 800 : 650, fill: "var(--ink-2)" }, bx); e.textContent = t; return e; };
+    var bx = mk("g", { transform: "translate(440 40)" }, s);
+    mk("rect", { width: 185, height: 250, rx: 16, fill: "var(--surface-2)", stroke: "var(--line)", "stroke-width": 2 }, bx);
+    var lbl = function (y, t, big) { var e = mk("text", { x: 92, y: y, "text-anchor": "middle", "font-size": big ? 30 : 15, "font-weight": big ? 800 : 650, fill: "var(--ink-2)" }, bx); e.textContent = t; return e; };
     lbl(30, "заряд палочки"); this.qa = lbl(68, "0", true);
-    lbl(108, "заряд ткани"); this.qb = lbl(146, "0", true);
+    lbl(108, "заряд ткани или меха"); this.qb = lbl(146, "0", true);
     lbl(188, "сумма зарядов"); this.qs = lbl(226, "0", true); this.qs.setAttribute("fill", "var(--ok)");
-    this.msg = o.msg;
+    this.msg = o.msg; this.photos = o.photos;
     this.setPair("glass");
   }
   RubLab.prototype.setPair = function (k) {
     var P = PAIRS[k]; this.pair = k; this.n = 0;
-    this.rodBody.setAttribute("fill", P.fillA); this.cloth.setAttribute("fill", P.fillB);
+    this.rodBody.setAttribute("fill", "url(#" + this.u + P.rod + ")"); this.cloth.setAttribute("fill", "url(#" + this.u + P.cloth + ")");
+    this.rodShine.setAttribute("opacity", k === "glass" ? .75 : .35);
     this.rodTxt.textContent = P.a; this.clothTxt.textContent = P.b; this.paint();
     if (this.msg) this.msg.textContent = "Тела нейтральны: в каждом поровну протонов и электронов. Сумма зарядов 0.";
+    if (this.photos) {
+      var h = '<p class="ph-cap">Так выглядит в жизни</p><div class="ph-row">';
+      P.photos.forEach(function (x) { h += '<figure' + (/glassrod/.test(x[0]) ? ' class="wide"' : '') + '><img src="' + x[0] + '" alt="' + x[1] + '" width="400" height="300"><figcaption>' + x[1] + '</figcaption></figure>'; });
+      h += '</div>' + (P.note ? '<p class="ph-note">' + P.note + '</p>' : '') + '<a class="ph-credit" href="credits.html" target="_blank" rel="noopener">фото: Wikimedia Commons</a>';
+      this.photos.innerHTML = h;
+    }
   };
   RubLab.prototype.paint = function () {
     var P = PAIRS[this.pair], qa = P.from === "a" ? this.n : -this.n, qb = -qa;
-    signs(this.rodSg, qa, 80, 60, 280, 46, 9); signs(this.clothSg, qb, 110, 200, 220, 70, 8);
+    badges(this.rodSg, qa, 75, 385, [64]); badges(this.clothSg, qb, 80, 390, [222, 262]);
     this.qa.textContent = fmt(qa) + (qa ? "e" : ""); this.qb.textContent = fmt(qb) + (qb ? "e" : ""); this.qs.textContent = "0";
   };
   RubLab.prototype.rub = function () {
     if (this.busy || this.n >= 12) return; var self = this, P = PAIRS[this.pair]; this.busy = true;
-    var fromRod = P.from === "a", a = fromRod ? [220, 85] : [220, 235], b = fromRod ? [220, 235] : [220, 85], left = 2;
-    for (var i = 0; i < 2; i++) (function (i) { setTimeout(function () { PL.pop(i + self.n); dot(self.svg, [a[0] - 40 + i * 80, a[1]], [b[0] - 40 + i * 80, b[1]], 650, function () { if (--left === 0) { self.n += 2; self.paint(); self.busy = false;
-      if (self.msg) { var qa = fromRod ? self.n : -self.n; self.msg.textContent = "Перешло электронов: " + self.n + ". " + P.a + ": " + fmt(qa) + "e, " + P.b + ": " + fmt(-qa) + "e. Сумма: " + fmt(qa) + "e + (" + fmt(-qa) + "e) = 0. Заряд не создаётся, а перераспределяется."; } } }); }, i * 120); })(i);
+    var rodG = this.rodG, txt = this.rodTxt, t0 = performance.now(), dur = PL.rm ? 1 : 1300;
+    (function f(t) {                                   // палочка опускается на ткань, трётся и поднимается
+      var k = clamp((t - t0) / dur, 0, 1), down = Math.sin(Math.min(k / .18, 1) * Math.PI / 2) * (k < .82 ? 1 : Math.cos((k - .82) / .18 * Math.PI / 2));
+      var sw = k > .15 && k < .85 ? Math.sin((k - .15) / .7 * Math.PI * 6) * 45 : 0;
+      rodG.setAttribute("transform", "translate(" + sw.toFixed(1) + "," + (down * 150).toFixed(1) + ")"); txt.setAttribute("opacity", (1 - down).toFixed(2));
+      if (k < 1) requestAnimationFrame(f); else { rodG.removeAttribute("transform"); txt.setAttribute("opacity", 1); fly(); }
+    })(t0);
+    function fly() {
+      var fromRod = P.from === "a", a = fromRod ? [230, 64] : [230, 240], b = fromRod ? [230, 240] : [230, 64], left = 2;
+      for (var i = 0; i < 2; i++) (function (i) { setTimeout(function () { PL.pop(i + self.n); dot(self.svg, [a[0] - 50 + i * 100, a[1]], [b[0] - 50 + i * 100, b[1]], 650, function () { if (--left === 0) { self.n += 2; self.paint(); self.busy = false;
+        if (self.msg) { var qa = fromRod ? self.n : -self.n; self.msg.textContent = "Перешло электронов: " + self.n + ". " + P.a + ": " + fmt(qa) + "e, " + P.b + ": " + fmt(-qa) + "e. Сумма: " + fmt(qa) + "e + (" + fmt(-qa) + "e) = 0. Заряд не создаётся, а перераспределяется."; } } }); }, i * 120); })(i);
+    }
   };
 
   /* ================= Два электрометра ================= */

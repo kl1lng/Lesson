@@ -111,3 +111,31 @@ body.xl .opts.grow{align-content:stretch!important;grid-auto-rows:1fr;gap:1rem}
 body.xl .opts.grow .opt{font-size:1.9rem}
 body.xl .slide[data-title="Закон"] .formula+.mini-note{text-align:center}
 body.xl .opts.grow .opt{display:flex;align-items:center;gap:.9rem;text-align:left}
+
+/* ---------- «Так выглядит в жизни»: фото материалов рядом с моделью трения ---------- */
+.photos{display:flex;flex-direction:column;gap:.3rem;min-height:0}
+.photos .ph-cap{margin:0;font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.photos .ph-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:.5rem}
+.photos figure{margin:0;display:flex;flex-direction:column;gap:.2rem;max-width:16rem}
+.photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1.5px solid var(--line);background:var(--surface-2)}
+.photos figcaption{font-size:.75rem;font-weight:700;text-align:center}
+.photos .ph-note{margin:0;font-size:.75rem;color:var(--ink-2)}
+.photos .ph-credit{font-size:.55rem;color:var(--ink-2);align-self:flex-end}
+.photos .ph-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+.photos figure.wide{grid-column:1/-1;max-width:none}
+.photos figure.wide img{aspect-ratio:auto;object-fit:contain;max-height:9vh;background:none;border:0}
+.photos img{max-height:20vh}
+.photos .ph-row{grid-template-columns:1.7fr 1fr}
+.photos figure.wide{grid-column:auto}
+.photos figure.wide img,.photos img{height:16vh;max-height:none;aspect-ratio:auto;object-fit:cover;border:1.5px solid var(--line);border-radius:12px}
+.photos .ph-row:has(figure:only-child){grid-template-columns:minmax(0,14rem)}
+/* под моделью на слайде 1: подпись слева, фото в ряд */
+.photos.inline{flex-direction:row;align-items:center;gap:.8rem}
+.photos.inline .ph-cap{writing-mode:horizontal-tb;max-width:6rem}
+.photos.inline .ph-row{flex:1}
+.photos.inline .ph-credit{align-self:flex-end}
+.photos.inline img{height:13vh}
+body.xl .photos .ph-cap{font-size:.62rem}
+body.xl .photos .ph-note{font-size:.75rem}
+.photos.inline{flex-direction:column;align-items:stretch;gap:.3rem}
+.photos.inline .ph-cap{max-width:none}

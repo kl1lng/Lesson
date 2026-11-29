@@ -20,3 +20,5 @@
 | Фарфор | [Worcester Porcelain Factory (British) - Cup - 1919.189.a - Cleveland Museum of Art.jpg](https://commons.wikimedia.org/wiki/File:Worcester_Porcelain_Factory_(British)_-_Cup_-_1919.189.a_-_Cleveland_Museum_of_Art.jpg) | — | CC0 |
 | Янтарь | [Tumble-polished Baltic amber 2.jpg](https://commons.wikimedia.org/wiki/File:Tumble-polished_Baltic_amber_2.jpg) | W.carter | CC BY-SA 4.0 |
 | Шёлк | [Rajshahi silk fabric, Sopura Silk Mills Ltd (01).jpg](https://commons.wikimedia.org/wiki/File:Rajshahi_silk_fabric,_Sopura_Silk_Mills_Ltd_(01).jpg) | Moheen Reeyad | CC BY-SA 4.0 |
+| Стеклянные палочки | [Pyrex Glass Rod.jpg](https://commons.wikimedia.org/wiki/File:Pyrex_Glass_Rod.jpg) | TarnPraewan | CC BY-SA 4.0 |
+| Мех (шкурка кролика) | [Rabbit fur-skin, type braunloh.jpg](https://commons.wikimedia.org/wiki/File:Rabbit_fur-skin,_type_braunloh.jpg) | Kürschner | Public domain |
