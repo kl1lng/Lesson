@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PhysLab · Учитель</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b45309' d='M13.5 2 5 13.5h5.5L9.5 22 19 9.5h-5.7z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000000' d='M13.5 2 5 13.5h5.5L9.5 22 19 9.5h-5.7z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/app.css">
 <style>
@@ -33,10 +33,11 @@ tr.row-click{cursor:pointer}tr.row-click:hover{background:var(--surface-2)}tr.ro
 .statuspill{font-weight:700;border-radius:999px;padding:.2rem .8rem;background:var(--surface-3)}
 .statuspill.running{background:var(--ok-soft);color:var(--ok)}.statuspill.finished{background:var(--bad-soft);color:var(--bad)}
 </style>
+<link rel="stylesheet" href="css/theme.css">
 </head>
 <body>
 <header class="top">
-  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--primary)"/><path fill="#ffd36b" d="M18 5 8 18h6l-1 9 10-13h-6z"/></svg><div>PhysLab · Учитель<small>Уроки физики 8 класса</small></div></div>
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--primary)"/><path fill="#fff" d="M18 5 8 18h6l-1 9 10-13h-6z"/></svg><div>PhysLab · Учитель<small>Уроки физики 8 класса</small></div></div>
   <div style="flex:1"></div>
   <span class="tag" id="live" hidden><i class="live"></i>обновляется каждые 4 с</span>
   <button class="btn" id="csv" hidden>Скачать таблицу CSV</button>

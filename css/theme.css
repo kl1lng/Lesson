@@ -1,0 +1,78 @@
+/* PhysLab · тема в манере Vercel. Подключается ПОСЛЕДНЕЙ на всех страницах.
+   Принципы: чистые серые, чёрный основной цвет, рамки в 1px вместо теней, радиус 6/8/12 px,
+   Geist для текста, Geist Mono для подписей, кодов и цифр, плотные заголовки. Без «каракулей» на фоне. */
+
+/* ---------- основа ---------- */
+html body{font-family:var(--font);color:var(--ink);background-color:var(--bg);
+  background-image:radial-gradient(circle at 1px 1px,var(--line) 1px,transparent 0);background-size:24px 24px;
+  -webkit-font-smoothing:antialiased;font-feature-settings:"ss01","cv11"}
+html body.lesson,html body.lesson main{background:var(--bg)}
+body.lesson main::before{display:none!important}
+h1,h2,h3,.title{font-family:var(--font);color:var(--ink)!important;font-weight:700;letter-spacing:-.035em}
+h2,h3{letter-spacing:-.02em}
+.panel h3,.lesson h2{color:var(--ink)!important;font-weight:650;letter-spacing:-.02em}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:var(--r-sm)}
+a{color:var(--ink);text-underline-offset:3px}
+
+/* подписи, коды, номера — моноширинный Geist Mono */
+.kick,.tag,.eyebrow,.lesson .n,.ph-cap,.kpi span,.readout span,.code,.joinbox .code,.joinbox .url,.timer .tt,.pts,.opt .k,.statuspill{font-family:var(--mono)!important}
+.kick,.tag,.eyebrow,.lesson .n,.ph-cap{color:var(--ink-2)!important;letter-spacing:.06em;font-weight:500}
+
+/* ---------- поверхности ---------- */
+.panel,.card,.lesson,.kpi,.restlist div,.readout div,.ans{background:var(--surface);border:1px solid var(--line)!important;border-radius:var(--r-lg)!important;box-shadow:var(--shadow-card)}
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-card)}
+.lab .stage{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r)}
+.lesson{transition:border-color var(--t-fast),box-shadow var(--t-fast),transform var(--t-fast) var(--ease)}
+.lesson:hover{border-color:var(--line-strong)!important;box-shadow:0 4px 14px -6px hsl(0 0% 0% / .12),0 1px 2px hsl(0 0% 0% / .04);transform:translateY(-1px)}
+.lesson .go{color:var(--ink)!important;font-weight:600}
+.top,.bar{background:color-mix(in srgb,var(--surface) 88%,transparent);border-color:var(--line)}
+
+/* ---------- кнопки и контролы ---------- */
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--r-sm);font-weight:500;box-shadow:0 1px 1px hsl(0 0% 0% / .04)}
+.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--primary);color:var(--primary-ink);border-color:var(--primary);box-shadow:var(--shadow-btn)}
+.btn.primary:hover{filter:none;background:oklch(.25 0 0)}
+.btn[aria-pressed="true"]{background:var(--surface-3);border-color:var(--line-strong);color:var(--ink)}
+.ibtn{border-radius:var(--r-sm)}
+.ibtn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.seg{border-radius:var(--r-sm);background:var(--surface-2);padding:2px;gap:2px;border:1px solid var(--line)}
+.seg button{border-radius:5px;background:transparent}
+.seg button+button{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px hsl(0 0% 0% / .12);font-weight:600}
+.steps button,.tabs button{border-radius:var(--r-sm)}
+.steps button[aria-current="step"],.tabs button.on{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+input,select,textarea,.login input,.login select,.sel,.linkbox{border:1px solid var(--line-strong)!important;border-radius:var(--r-sm)!important;background:var(--surface)!important}
+textarea:focus,input:focus,select:focus{border-color:var(--ink)!important;box-shadow:0 0 0 3px hsl(0 0% 0% / .08);outline:none}
+
+/* ---------- варианты, заметки, баллы ---------- */
+.opt,.chip,.order li{border:1px solid var(--line)!important;border-radius:var(--r)}
+.opt:hover,.chip:hover{border-color:var(--ink)!important}
+.opt .k{border-radius:var(--r-sm);background:var(--surface-3);font-weight:600}
+.opt.right,.chip.right,.order li.right{border-color:var(--ok)!important;background:var(--ok-soft)}
+.opt.wrong,.chip.wrong,.order li.wrong{border-color:var(--bad)!important;background:var(--bad-soft)}
+.note{border:1px solid var(--line);border-left:3px solid var(--ink);background:var(--surface-2);border-radius:var(--r)}
+.pts,.statuspill{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-sm);font-weight:500}
+.answer{border:1px dashed var(--brass);border-radius:var(--r);background:var(--brass-soft)}
+details.hint{border:1px dashed var(--line-strong)!important;background:var(--surface-2)!important;border-radius:var(--r)!important}
+details.hint summary{color:var(--ink)!important}
+.code{background:var(--surface-2)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:var(--r)!important}
+.joinbox .code{color:var(--ink)!important;background:none!important;border:0!important}
+.joinbox .url,.nm,.rowx,.qrbox{border-width:1px!important;border-radius:var(--r-lg)!important}
+.rowx .pts{color:var(--ink)!important;background:none;border:0;font-family:var(--mono)}
+.rowx .pbar i{background:var(--ink)!important}
+.ppts,.rank{color:var(--ink)!important}
+.qrcap,.pbase{color:var(--ink)!important}
+.progress i{background:var(--ink)}
+.kpi b{font-family:var(--mono);font-weight:600;letter-spacing:-.02em}
+
+/* ---------- урок 2: схемы, формула, таймер ---------- */
+.formula{color:var(--ink)!important;font-family:var(--font);letter-spacing:-.02em}
+.viz .hd{fill:var(--ink)}
+.viz .arrow{stroke:var(--ink)}
+.viz .bound{fill:var(--surface-2);fill-opacity:1;stroke:var(--ink-2)}
+.timer .ring{stroke:var(--ink)}
+.timer .tt{color:var(--ink)}
+.photos img{border-radius:var(--r)!important}
+
+@media (prefers-reduced-motion:reduce){.lesson:hover{transform:none}}
+.score-pill{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-sm);font-family:var(--mono);font-weight:600}

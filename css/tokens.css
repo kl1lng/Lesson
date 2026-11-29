@@ -1,38 +1,46 @@
-/* Токены PhysLab. Палитра brand/accent сгенерирована скриптом web-craft (design-system/palette.css).
-   Цвета в компонентах — только через эти переменные. Вторая тема — data-theme="dark". */
+/* Токены PhysLab. Тема в манере Vercel (тема shadcn пользователя: чистые серые oklch, чёрный основной цвет, Geist).
+   Цвета в компонентах — только через эти переменные. Смысловые цвета физики сохранены: «+» красный, «−» синий,
+   верно — зелёный, ошибка — красный. Вторая тема — data-theme="dark". */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..700&display=swap");
 :root{
-  /* шкала brand (электрический синий) и accent (латунь) */
-  --brand-50:239 246 255;--brand-100:219 230 255;--brand-200:191 211 254;--brand-300:147 179 253;--brand-400:96 130 246;
-  --brand-500:59 100 238;--brand-600:31 111 178;--brand-700:30 64 175;--brand-800:30 55 140;--brand-900:23 37 84;
-  --accent-100:253 236 200;--accent-200:247 216 192;--accent-300:249 186 138;--accent-400:245 136 53;--accent-500:218 100 11;
-  --accent-600:180 83 9;--accent-700:136 63 7;--accent-800:97 45 5;
+  /* исходная тема (как в присланном CSS) */
+  --v-background:oklch(.99 0 0); --v-card:oklch(1 0 0); --v-foreground:oklch(0 0 0);
+  --v-muted:oklch(.97 0 0); --v-accent:oklch(.94 0 0); --v-border:oklch(.92 0 0); --v-input:oklch(.94 0 0);
+  --v-muted-foreground:oklch(.44 0 0); --v-primary:oklch(0 0 0); --v-primary-foreground:oklch(1 0 0);
+  --v-destructive:oklch(.63 .19 23.03); --v-chart-1:oklch(.81 .17 75.35); --v-chart-2:oklch(.55 .22 264.53);
 
-  /* семантика (светлая тема) */
-  --bg:#ffffff; --bg-grid:rgba(0,0,0,0); --title:#1d5a91;
-  --surface:#ffffff; --surface-2:#f1f5f9; --surface-3:#e3eaf2;
-  --ink:#18222e; --ink-2:#4b5a6b; --line:#d5dee8;
-  --primary:rgb(var(--brand-600)); --primary-ink:#fff; --primary-soft:rgb(var(--brand-100));
-  --brass:rgb(var(--accent-600)); --brass-soft:rgb(var(--accent-100));
-  --pos:#d6453d; --pos-soft:#fde3e1;   /* положительный заряд */
-  --neg:#2a6fdb; --neg-soft:#dde9fc;   /* отрицательный заряд */
-  --ok:#15803d; --ok-soft:#dcf5e5; --bad:#b91c1c; --bad-soft:#fde0e0;
+  /* старые числовые шкалы: остались ссылки вида rgb(var(--brand-600)/.3) */
+  --brand-600:0 0 0; --brand-100:240 240 240;
+
+  /* семантика */
+  --bg:var(--v-background); --bg-grid:transparent; --title:var(--v-foreground);
+  --surface:var(--v-card); --surface-2:var(--v-muted); --surface-3:var(--v-accent);
+  --ink:var(--v-foreground); --ink-2:var(--v-muted-foreground); --line:var(--v-border); --line-strong:oklch(.87 0 0);
+  --primary:var(--v-primary); --primary-ink:var(--v-primary-foreground); --primary-soft:oklch(.96 0 0);
+  --brass:oklch(.5 .12 70); --brass-soft:oklch(.97 .04 85);          /* «учителю», баллы: тёплый, но приглушённый */
+  --pos:oklch(.58 .2 25); --pos-soft:oklch(.95 .03 25);               /* положительный заряд */
+  --neg:var(--v-chart-2); --neg-soft:oklch(.95 .03 264);              /* отрицательный заряд */
+  --ok:oklch(.52 .13 150); --ok-soft:oklch(.96 .04 150);
+  --bad:var(--v-destructive); --bad-soft:oklch(.96 .03 23);
   --glass:rgba(150,190,230,.22); --glass-line:#7c93b5;
 
   /* форма, тени, движение */
-  --r-sm:10px; --r:16px; --r-lg:24px;
-  --shadow:0 1px 2px rgba(20,33,61,.08),0 8px 24px rgba(20,33,61,.08);
+  --radius:.5rem; --r-sm:6px; --r:8px; --r-lg:12px;
+  --shadow:0 1px 2px hsl(0 0% 0% / .18);
+  --shadow-card:0 1px 2px hsl(0 0% 0% / .05);
+  --shadow-btn:inset 0 1px 0 rgb(255 255 255 / .18),0 1px 2px hsl(0 0% 0% / .18);
   --ease:cubic-bezier(.2,.8,.2,1); --t-fast:.15s; --t:.3s; --t-slow:.6s;
-  --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
-  --mono:"Cascadia Code",Consolas,ui-monospace,monospace;
+  --font:"Geist","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --mono:"Geist Mono","Cascadia Code",Consolas,ui-monospace,monospace;
 }
 :root[data-theme="dark"]{
-  --bg:#0d1322; --bg-grid:rgba(255,255,255,.04); --title:#8fb8e8;
-  --surface:#161f35; --surface-2:#1e2a47; --surface-3:#26345a;
-  --ink:#eef2fb; --ink-2:#b2bdd4; --line:#2e3d62;
-  --primary:#7ea4ff; --primary-ink:#0d1322; --primary-soft:#243762;
-  --brass:#f4b860; --brass-soft:#3b2d12;
-  --pos:#ff9b6b; --pos-soft:#4a2616; --neg:#8fb0ff; --neg-soft:#1f2f5c;
-  --ok:#5ed38a; --ok-soft:#133323; --bad:#ff8a8a; --bad-soft:#3b1717;
+  --bg:oklch(0 0 0); --title:oklch(1 0 0);
+  --surface:oklch(.14 0 0); --surface-2:oklch(.23 0 0); --surface-3:oklch(.32 0 0);
+  --ink:oklch(1 0 0); --ink-2:oklch(.72 0 0); --line:oklch(.26 0 0); --line-strong:oklch(.32 0 0);
+  --primary:oklch(1 0 0); --primary-ink:oklch(0 0 0); --primary-soft:oklch(.25 0 0);
+  --brass:oklch(.81 .17 75.35); --brass-soft:oklch(.25 .04 75);
+  --pos:oklch(.72 .17 25); --pos-soft:oklch(.28 .06 25); --neg:oklch(.68 .17 260); --neg-soft:oklch(.28 .06 260);
+  --ok:oklch(.75 .15 150); --ok-soft:oklch(.28 .05 150); --bad:oklch(.69 .2 23.91); --bad-soft:oklch(.28 .06 23);
   --glass:rgba(120,170,230,.16); --glass-line:#5f7aa3;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.4);
+  --shadow:0 1px 2px hsl(0 0% 0% / .5);
 }
