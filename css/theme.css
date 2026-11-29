@@ -76,3 +76,11 @@ details.hint summary{color:var(--ink)!important}
 
 @media (prefers-reduced-motion:reduce){.lesson:hover{transform:none}}
 .score-pill{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-sm);font-family:var(--mono);font-weight:600}
+
+/* ---------- акценты в тексте: маркер для главного, цвет знака для зарядов ---------- */
+.mark{background:linear-gradient(transparent 58%,oklch(.9 .14 95) 58%);padding:0 .08em;border-radius:2px}
+.qp{color:var(--pos);font-weight:800}.qn{color:var(--neg);font-weight:800}
+.desc b{color:var(--ok)}
+body.xl .title{font-size:1.75rem}
+body.xl .sub.task{font-size:1.45rem;line-height:1.3;color:var(--ink);font-weight:500;letter-spacing:-.01em}
+body.xl .slide[data-title^="Задача"] .title,body.xl .slide[data-title="Этап 3"] .title,body.xl .slide[data-title="Проверка"] .title{font-size:1.85rem;line-height:1.18}
