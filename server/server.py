@@ -64,7 +64,7 @@ LESSONS = {
     "8b-cons": {
         "title": "Закон сохранения электрического заряда",
         "mcq": {"check1": 2},
-        "num": {"t1": 2.0, "t3sum": -4.0, "t3each": -2.0},          # задание 1: +2e; задание 3: −4 нКл и −2 нКл
+        "num": {"t1": 2.0, "t3sum": 10.0, "t3each": 5.0, "p1": 8.0, "p2": 2.0, "p3": -2.0, "p4": 0.9, "p5": 81.0, "p6": 3.16, "p7": 8.0, "p8": 3.0, "p9": 4.0, "p10": 82.0, "p11": 11.52, "p12": -2.0},          # задание 1: +2e; задание 3 (учебник 1, упр. 13 №1): 10 нКл и 5 нКл
         "choice": {"t2a": 0, "t2b": 0},                            # задание 2: «+1000e» и «закон выполняется»
         "teacher": {"s1a": 1, "s1b": 1, "s3a": 1, "s3b": 1},
         "auto": {"t1": 2, "t2a": 1, "t2b": 1, "t3sum": 1, "t3each": 1},
@@ -142,7 +142,7 @@ def player_json(r, full=False, lid="8b-cond"):
     a = sum(min(mx, auto.get(k, 0)) for k, mx in L["auto"].items())
     t = sum(min(L["teacher"].get(k, 0), v) for k, v in teacher.items())
     out = {"name": r["name"], "points": points(lid, answers, auto, teacher), "done": progress(lid, answers), "total": len(L["progress"]),
-           "autoScore": a, "teacherScore": t, "score10": min(10, a + t), "score": min(10, a + t), "updated": r["updated"]}
+           "autoScore": a, "teacherScore": t, "book": sum(1 for k, v in auto.items() if k[:1] == "p" and k[1:].isdigit() and v), "bookTotal": sum(1 for k in L.get("num", {}) if k[:1] == "p" and k[1:].isdigit()), "score10": min(10, a + t), "score": min(10, a + t), "updated": r["updated"]}
     if full:
         out.update({"sid": r["sid"], "auto": auto, "teacher": teacher, "answers": answers})
     return out
@@ -401,7 +401,7 @@ class H(BaseHTTPRequestHandler):
                     v = float(str(val).replace(",", ".").replace("−", "-").replace(" ", ""))
                 except Exception:
                     return self.send_json({"error": "Введите число"}, 400)
-                ok = abs(v - lesson["num"][task]) < 1e-9
+                t = lesson["num"][task]; ok = abs(v - t) <= max(1e-9, 0.02 * abs(t))  # допуск 2 %: округления в задачах
                 auto[task] = max(auto.get(task, 0), lesson["auto"].get(task, 1) if ok else 0)
                 answers[task] = v
                 res = {"ok": ok}

@@ -104,7 +104,7 @@
     if (!rows.length) { tb.innerHTML = '<tr><td colspan="5" class="empty">Пока никто не вошёл. Отправьте ссылку ученикам.</td></tr>'; }
     rows.forEach(function (r) {
       var tr = document.createElement("tr"); tr.className = "row-click" + (sel === r.sid ? " on" : "");
-      tr.innerHTML = "<td></td><td>" + pill(r.done, r.total) + " из " + r.total + "</td><td><b>" + r.autoScore + "</b></td><td><b>" + r.teacherScore + "</b></td><td><b>" + r.score10 + "</b> / 10</td>";
+      tr.innerHTML = "<td></td><td>" + pill(r.done, r.total) + " из " + r.total + (r.bookTotal ? "<br><span class='hint'>задачи учебника: " + r.book + " из " + r.bookTotal + "</span>" : "") + "</td><td><b>" + r.autoScore + "</b></td><td><b>" + r.teacherScore + "</b></td><td><b>" + r.score10 + "</b> / 10</td>";
       tr.children[0].textContent = r.name;
       tr.addEventListener("click", function () { sel = r.sid; draw(rows); detail(); });
       tb.appendChild(tr);

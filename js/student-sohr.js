@@ -93,9 +93,18 @@
   $("#t3check").addEventListener("click", function () {
     var m = $("#t3msg"), res = [];
     function done() { if (res.length < 2) return; var ok = res.every(function (x) { return x; });
-      m.textContent = ok ? "Верно: сумма −4 нКл, у каждого −2 нКл." : (res[0] ? "Сумма найдена верно. Теперь раздели её поровну." : "Сначала сложи заряды с учётом знаков."); m.className = "feedback " + (ok ? "ok" : "bad"); }
+      m.textContent = ok ? "Верно: сумма 10 нКл, у каждого 5 нКл." : (res[0] ? "Сумма найдена верно. Теперь раздели её поровну." : "Сначала сложи заряды с учётом знаков."); m.className = "feedback " + (ok ? "ok" : "bad"); }
     if (!num("t3sum") || !num("t3each")) { m.textContent = "Заполни оба поля."; m.className = "feedback bad"; return; }
     send("t3sum", num("t3sum"), function (r) { res[0] = !!r.ok; done(); }).then(function () { send("t3each", num("t3each"), function (r) { res[1] = !!r.ok; done(); }); });
+  });
+
+  /* ---------- задачи из учебника: проверка на сервере, подсказки по шагам ---------- */
+  $$("[data-check]").forEach(function (btn) {
+    var k = btn.dataset.check;
+    btn.addEventListener("click", function () {
+      var v = $("#" + k).value.trim(), m = $("#" + k + "msg"); if (!v) return;
+      send(k, v, function (r) { m.textContent = r.error ? r.error : (r.ok ? "Верно!" : "Пока не так. Открой подсказку и проверь единицы."); m.className = "feedback " + (r.ok ? "ok" : "bad"); });
+    });
   });
 
   /* ---------- открытые ответы (автосохранение) ---------- */
@@ -115,6 +124,7 @@
   function restore() {
     ["s1", "s3", "x1", "x2", "x3", "e1", "e2", "e3", "e4"].forEach(function (k) { if (typeof answers[k] === "string" && $("#" + k)) $("#" + k).value = answers[k]; });
     if (answers.t1 !== undefined) $("#t1").value = answers.t1;
+    ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9", "p10", "p11", "p12"].forEach(function (k) { if (answers[k] !== undefined && $("#" + k)) $("#" + k).value = answers[k]; });
     if (answers.t3sum !== undefined) $("#t3sum").value = answers.t3sum;
     if (answers.t3each !== undefined) $("#t3each").value = answers.t3each;
     [["check1", "#check1", 2], ["t2a", "#t2a", 0], ["t2b", "#t2b", 0]].forEach(function (x) { if (answers[x[0]] !== undefined) { var b = $$(x[1] + " .opt")[answers[x[0]]]; if (b) b.classList.add(answers[x[0]] === x[2] ? "right" : "wrong"); } });
